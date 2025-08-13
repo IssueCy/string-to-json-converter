@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChessChallange - Json puzzle converter</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrapper">
+        <label>Category</label>
+        <select id="category">
+            <option>---</option>
+            <option>Mate in 1</option>
+            <option>Mate in 2</option>
+            <option>Material win</option>
+        </select>
+        <button id="continue-button">Continue</button>
+    </div>
+    
+    <div class="container" id="container">
+        <h1>Convert String to Json</h1>
+        <div class="wrapper">
+            <label for="puzzle-id">ID</label>
+            <div id="lastID"></div>
+            <input id="puzzle-id" type="number" required>
+        </div>
+        <br>
+        <div class="wrapper">
+            <label for="puzzle-fen">FEN-Code</label>
+            <input id="puzzle-fen" type="text" required>
+        </div>
+        <br>
+        <div class="wrapper">
+            <label for="puzzle-solution">Solution (Move 1)</label>
+            <input id="puzzle-solution" type="text" required>
+        </div>
+        <br>
+        <div class="wrapper" id="mate2-moves" style="display: none;">
+            <label for="puzzle-solution2">Solution (Move 2) By other color</label>
+            <input id="puzzle-solution2" type="text">
+            <br>
+            <label for="puzzle-solution3">Solution (Move 3)</label>
+            <input id="puzzle-solution3" type="text">
+        </div>
+        <br>
+        <div class="wrapper">
+            <label>Color to move</label>
+            <select id="color">
+                <option>w</option>
+                <option>b</option>
+            </select>
+        </div>
+        <br>
+        <div class="wrapper">
+            <label for="puzzle-hint">Hint</label>
+            <input id="puzzle-hint" type="text" required>
+        </div>
+        <br>
+        <br>
+        <button id="convert-button">Convert</button>
+        <div id="result-container">
+            <div id="json"></div> <!-- result will be inserted here -->
+        </div>
+        <button id="copy-button">Copy to clipboard</button>
+    </div>
+    
+    <script src="script.js"></script>
+    </body>
+
+</html>
